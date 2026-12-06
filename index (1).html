@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer',"GTM-TJQJMPGX");</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>PARENT PORTAL — BENKUM SENIOR HIGH SCHOOL</title>
+<link rel="icon" type="image/x-icon" href="https://www.myshsgh.com/ABUGISS/school/assets/favicon/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com/">
+<link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&family=Roboto+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html,body{height:100%;}
+:root{
+
+  --paper:#f4ece0;      --paper-edge:#e5dacb;
+  --surface:#fffdfa;    --hairline:#ece2d4;
+  /* ink-mute is darker than it looks like it needs to be: it carries the
+     small labels — class, date, receipt number — and at #78828c on this
+     sand it measured 3.3:1, which is under the 4.5 small text needs.
+     A caption nobody can read is not a quiet caption, it is a missing
+     one, and these are the captions parents squint at on a phone in a
+     corridor. */
+  --ink:#22292e;        --ink-soft:#465059;   --ink-mute:#5f6871;
+  --rule:#d9cdbd;
+  --accent:#12345A;     --accent-soft:#D9B85F; --accent-deep:#0B2340;
+  --accent-wash:#F7F1DF;
+  --amber:#8e5f0b;      --amber-bg:#fbf2e1;   --amber-edge:#ecd5a4;
+  --danger:#9c3b2c;     --danger-bg:#fbefeb;  --danger-edge:#eecabd;
+  --good:#3a6b4a;       --good-bg:#eef5f0;    --good-edge:#bcd8c4;
+  --r-lg:14px; --r-md:10px; --r-sm:8px;
+  --font-display:'Sora',system-ui,sans-serif;
+  --font-text:'Inter',system-ui,-apple-system,sans-serif;
+  --font-figure:'Roboto Mono',ui-monospace,monospace;
+}
+/* ── Theme overrides ───────────────────────────────────────────────────
+   Tokens can only recolour what already exists. A theme that wants a
+   filled tab strip, or coloured figure cards rather than white ones, has
+   to reach the components — so it may ship rules of its own here.
+
+   Every selector is prefixed `body` deliberately. A page's own <style>
+   is emitted AFTER this one, so an unprefixed `.fig` here would lose to
+   an unprefixed `.fig` there on source order. One class of specificity
+   settles it without !important, which would then have to be fought the
+   next time somebody needed an exception. */
+
+body .due{background:var(--accent-wash);border-color:var(--accent-soft);}
+body .due .due-k{color:var(--accent);}
+body .due .due-v{color:var(--accent-deep);}
+body .due-how{border-top-color:var(--accent-soft);}
+body .board{border-color:var(--accent-soft);}
+body .board .tabs{background:var(--accent-wash);}
+body .tab.on::before{background:var(--amber);}
+/* ── The child being looked at ──────────────────────────────────────
+   Filled, not tinted. dashboard.php sets this too, but `body .kidcard.on`
+   here outranks it on specificity — so a rule written there was
+   overruled and the card kept the pale wash while its text turned
+   white. Unreadable, and the sort of thing that only shows up on the
+   one theme that carries an override.
+
+   The theme owns the colour, so the theme states the whole selected
+   state rather than half of it. */
+body .kidcard.on{background:var(--accent);border-color:var(--accent-deep);
+  box-shadow:0 10px 24px -12px rgba(47,93,85,.85);}
+body .kidcard.on .nm{color:#fff;}
+body .kidcard.on .cl{color:rgba(255,255,255,.82);}
+body .kidcard.on .av{background:rgba(255,255,255,.18);color:#fff;
+  box-shadow:0 0 0 2px rgba(255,255,255,.35);}
+body .kidcard.on .tx::after{border-left-color:#fff;border-bottom-color:#fff;}
+body .panel h3{border-left:4px solid var(--accent);padding-left:11px;}
+body .panel.paynow{background:var(--amber-bg);border-color:var(--amber-edge);}
+body .panel.paynow h3{border-left-color:var(--amber);}
+body table.t thead th{background:var(--accent-wash);color:var(--accent-deep);}
+body table.t td.n.owe{color:var(--amber);}
+/* The rail is the largest surface in the portal, and a fully saturated
+   blue across all of it was tiring to look at — a colour that intense
+   should be the size of a button, not half a screen. It is now a deep
+   muted green at low chroma: still unmistakably coloured, but something
+   you can sit in front of. The warm accent stays for the few things
+   that should catch the eye. */
+body .rail{background:var(--accent-deep);}
+body .rail .headline{color:#fff;}
+body .rail .headline em{color:#E0B12F;}
+body .rail .dek,body .rail .module .label{color:#E7EBF0;}
+body .rail .module .num,body .rail .mark{color:#E0B12F;}
+body .rail .school-name{color:#fff;}
+body .rail .school-motto,body .rail .date-strip{color:#D9DCE2;}
+body .rail .kicker{color:#E0B12F;}
+body .rail .crest.mono{background:#E0B12F;color:var(--accent-deep);}
+body .rail .crest{background:#fff;}
+body .rail .date-strip::after,body .rail .section-rule::before,
+body .rail .section-rule::after{background:#28496B;}
+/* The colophon sits at the foot of the rail and takes --ink-mute, which
+   is tuned for dark text on light paper. On the dark rail it came out
+   near-black on near-black — 1.3:1, which is not dim, it is invisible.
+   Anything inside the rail needs a colour chosen against the rail. */
+body .rail .colophon{color:#D9DCE2;border-top-color:#28496B;}
+body .rail .colophon img{background:#fff;padding:2px 4px;border-radius:3px;opacity:1;}
+/* A catch-all beneath the specific rules above, so anything added to the
+   rail later inherits a readable colour instead of a token meant for
+   dark text on light paper. The specific rules still win — this only
+   catches what nothing else has claimed. */
+body .rail{color:#E7EBF0;}
+/* ── The pay-flag, on the dark rail ────────────────────────────────
+   The base rule gives this box a near-white background (--accent-wash)
+   because it was designed to sit on light paper. Recolouring only its
+   TEXT for the dark rail left pale grey on near-white — 1.3:1, which is
+   the text being the same colour as the box.
+
+   The box itself has to move, not just the writing in it: a translucent
+   white panel on the rail, a light border, and the body in the same
+   colour as the prose above it. The heading takes the gold, which is
+   the only warm thing on the rail and reads as the point of the box. */
+/* .06 rather than .10: at .10 the panel lifts far enough off the rail
+   that the gold heading falls to 4.3:1, under the 4.5 small text needs.
+   Darkening the panel fixes the heading and improves the body at the
+   same time, where lightening the gold would have made the one warm
+   accent on the rail into two slightly different ones. */
+body .rail .pay-flag{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.20);
+  color:#dbe6e2;}
+body .rail .pay-flag strong{color:#E0B12F;}
+body .rail .pay-flag-ico{background:#E0B12F;color:var(--accent-deep);}
+body .signin{border-left:none;}
+body{background:var(--paper);color:var(--ink);
+  font-family:var(--font-text);font-size:15px;line-height:1.55;
+  min-height:100vh;overflow-x:hidden;}
+
+/* Warm paper grain, as on the teacher page. */
+.grain{position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.55;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml;utf8,<svg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.08 0 0 0 0 0.07 0 0 0 0 0.05 0 0 0 0.12 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");}
+
+.frame{position:relative;z-index:2;min-height:100vh;display:grid;grid-template-columns:1fr 520px;}
+
+/* ── Left rail: masthead ─────────────────────────────────────────── */
+.rail{padding:46px 54px;display:flex;flex-direction:column;gap:26px;
+  border-right:1px solid var(--rule);}
+.date-strip{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-mute);
+  display:flex;align-items:center;gap:14px;}
+.date-strip::after{content:'';flex:1;height:1px;background:var(--rule);}
+.masthead{display:flex;align-items:center;gap:16px;}
+/* ── The signed-in page shell ─────────────────────────────────────────
+   .dash and .dash-top used to live in dashboard.php's own <style>, which
+   meant every OTHER signed-in page — pay, pay-return, and anything added
+   later — rendered with no page width and an unstyled masthead. The
+   symptom is subtle enough to ship: the content is all there, just
+   full-bleed and stacked in the corner.
+
+   They belong here, where every page in the folder can reach them. */
+.dash{position:relative;z-index:2;max-width:1080px;margin:0 auto;padding:0 20px 60px;}
+.dash-top{display:flex;align-items:center;gap:14px;padding:20px 0 18px;flex-wrap:wrap;
+  border-bottom:1px solid var(--rule);}
+.dash-kicker{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--accent);font-weight:800;margin-top:1px;}
+.dash-name{font-family:var(--font-display);font-weight:700;font-size:17px;}
+@media (max-width:640px){ .dash{padding:0 14px 44px;} }
+
+.crest{width:62px;height:62px;border-radius:var(--r-sm);overflow:hidden;flex:0 0 auto;
+  border:1px solid var(--rule);background:#fff;display:flex;align-items:center;justify-content:center;}
+.crest img{width:100%;height:100%;object-fit:contain;}
+.crest.mono{font-family:var(--font-display);font-weight:700;font-size:22px;color:var(--accent);background:var(--accent-soft);}
+.school-name{font-family:var(--font-display);font-weight:700;font-size:23px;line-height:1.2;}
+.school-motto{font-size:12px;color:var(--ink-mute);font-style:italic;margin-top:2px;}
+.statement{margin-top:8px;max-width:560px;}
+.kicker{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--accent);font-weight:700;}
+.headline{font-family:var(--font-display);font-weight:600;font-size:clamp(30px,4vw,50px);
+  line-height:1.08;margin-top:12px;letter-spacing:-.01em;}
+.headline em{font-style:italic;color:var(--accent);}
+.dek{margin-top:16px;color:var(--ink-soft);font-size:15px;max-width:44ch;}
+.section-rule{display:flex;align-items:center;gap:14px;margin:26px 0 20px;color:var(--rule);}
+.section-rule::before,.section-rule::after{content:'';flex:1;height:1px;background:var(--rule);}
+.mark{font-family:var(--font-display);font-size:17px;color:var(--accent);}
+.modules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 26px;max-width:460px;}
+.module{display:flex;gap:10px;align-items:baseline;}
+.module .num{font-family:var(--font-display);font-style:italic;color:var(--accent);font-size:14px;min-width:20px;}
+.module .label{font-size:13.5px;color:var(--ink-soft);font-weight:600;}
+/* The payment notice. Deliberately quiet — it is a fact about the
+   school, not an advertisement, and it sits under the module list where
+   a parent is already reading what the portal does. */
+.pay-flag{display:flex;gap:12px;align-items:flex-start;margin-top:22px;max-width:460px;
+  background:var(--accent-wash);border:1px solid var(--accent-soft);border-radius:var(--r-md);padding:13px 16px;
+  font-size:13px;line-height:1.55;color:var(--ink-soft);}
+.pay-flag strong{display:block;color:var(--accent);font-size:13.5px;}
+.pay-flag-ico{flex:0 0 auto;width:32px;height:32px;border-radius:var(--r-sm);background:var(--accent);
+  color:#fff;display:flex;align-items:center;justify-content:center;}
+.pay-flag-ico svg{width:16px;height:16px;}
+.colophon{margin-top:auto;padding-top:24px;border-top:1px solid var(--rule);
+  display:flex;align-items:center;gap:12px;font-size:11.5px;color:var(--ink-mute);flex-wrap:wrap;}
+.colophon img{height:19px;width:auto;opacity:.85;}
+
+/* ── Right column: the form ──────────────────────────────────────── */
+.signin{background:var(--surface);border-left:1px solid var(--rule);
+  padding:40px 46px;display:flex;flex-direction:column;gap:20px;
+  box-shadow:-18px 0 40px -32px rgba(19,33,51,.4);}
+.top-row{display:flex;justify-content:space-between;align-items:center;}
+.back-link{display:inline-flex;align-items:center;gap:7px;text-decoration:none;
+  color:var(--ink-mute);font-size:12.5px;font-weight:600;}
+.back-link:hover{color:var(--accent);}
+.back-link svg{width:15px;height:15px;}
+.mobile-brand{display:none;align-items:center;gap:12px;}
+.mobile-brand .name{font-family:var(--font-display);font-weight:700;font-size:17px;}
+.mobile-brand .sub{font-size:11.5px;color:var(--ink-mute);letter-spacing:.1em;text-transform:uppercase;}
+.form-wrap{margin-top:6px;}
+.form-eyebrow{font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;
+  color:var(--accent);font-weight:800;}
+.form-title{font-family:var(--font-display);font-weight:600;font-size:34px;line-height:1.1;margin-top:8px;}
+.form-title em{font-style:italic;color:var(--accent);}
+.form-sub{color:var(--ink-mute);font-size:13.5px;margin-top:8px;margin-bottom:22px;}
+
+.field{margin-bottom:17px;}
+.field-lbl{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px;}
+.field-lbl span:first-child{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-soft);}
+.field-hint{font-size:11px;color:var(--ink-mute);font-style:italic;}
+.inp-wrap{position:relative;display:flex;align-items:center;}
+.inp-ico{position:absolute;left:13px;width:17px;height:17px;color:var(--ink-mute);pointer-events:none;}
+.inp-ico svg{width:100%;height:100%;}
+.inp{width:100%;padding:13px 15px 13px 40px;font:inherit;font-size:15px;
+  color:var(--ink);background:#fff;border:1px solid var(--rule);border-radius:var(--r-sm);
+  transition:border-color .16s,box-shadow .16s;}
+.inp:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(55,48,163,.13);}
+.inp::placeholder{color:var(--ink-mute);}
+.eye-btn{position:absolute;right:11px;background:none;border:none;cursor:pointer;
+  color:var(--ink-mute);padding:4px;display:flex;}
+.eye-btn:hover{color:var(--accent);}
+
+.submit-btn{width:100%;margin-top:6px;padding:14px 18px;border:none;border-radius:var(--r-sm);
+  background:var(--accent);color:#fff;font:inherit;font-size:14.5px;font-weight:800;
+  letter-spacing:.02em;cursor:pointer;transition:background .16s,transform .1s,box-shadow .16s;
+  box-shadow:0 6px 18px -8px rgba(55,48,163,.75);}
+.submit-btn:hover{background:var(--accent-deep);box-shadow:0 9px 22px -8px rgba(55,48,163,.85);}
+.submit-btn:active{transform:translateY(1px);}
+.submit-inner{display:flex;align-items:center;justify-content:center;gap:10px;}
+.arrow svg{width:17px;height:17px;display:block;}
+
+.alert{display:flex;gap:9px;align-items:flex-start;padding:11px 14px;border-radius:var(--r-sm);
+  font-size:13px;line-height:1.5;margin-bottom:16px;}
+.alert.err{background:var(--danger-bg);border:1px solid var(--danger-edge);color:var(--danger);}
+.alert.ok{background:var(--good-bg);border:1px solid var(--good-edge);color:var(--good);}
+.alert svg{flex:0 0 auto;margin-top:2px;}
+
+.forgot-link{display:inline-flex;align-items:center;gap:7px;margin-top:16px;
+  color:var(--accent);font-size:13px;font-weight:700;text-decoration:none;}
+.forgot-link:hover{text-decoration:underline;}
+.forgot-link svg{width:14px;height:14px;}
+/* Shown in the form column too, since the rail is hidden on a phone. */
+.pay-note{display:flex;gap:10px;align-items:center;margin-top:20px;padding:12px 15px;
+  background:var(--accent-wash);border:1px solid var(--accent-soft);border-radius:var(--r-sm);
+  font-size:12.5px;line-height:1.5;color:var(--accent);font-weight:700;}
+.pay-note svg{width:18px;height:18px;flex:0 0 auto;}
+@media (min-width:981px){ .pay-note{display:none;} }
+
+.hint{margin-top:22px;padding:14px 16px;background:var(--surface);border:1px solid var(--rule);
+  border-radius:var(--r-sm);font-size:12.5px;line-height:1.6;color:var(--ink-soft);}
+.hint .ref{font-family:var(--font-display);color:var(--accent);margin-right:5px;font-size:14px;}
+.signin-footer{margin-top:auto;padding-top:18px;border-top:1px solid var(--rule);
+  font-size:11.5px;color:var(--ink-mute);}
+.mobile-powered{display:none;}
+
+/* ── Narrow screens ──────────────────────────────────────────────────
+   Most parents open this on a phone from the SMS, so the phone layout
+   is the one that has to be right: the rail goes, the form fills the
+   screen, and the brand strip carries the school's identity so the page
+   still identifies itself. */
+@media (max-width:980px){
+  .frame{grid-template-columns:1fr;}
+  .rail{display:none;}
+  .signin{border-left:none;box-shadow:none;padding:24px 20px 30px;min-height:100vh;}
+  .mobile-brand{display:flex;}
+  .mobile-powered{display:flex;flex-direction:column;gap:6px;align-items:center;
+    margin-top:24px;font-size:11px;color:var(--ink-mute);}
+  .mobile-powered .row{display:flex;align-items:center;gap:7px;}
+  .mobile-powered img{height:17px;}
+  .form-title{font-size:29px;}
+  /* 16px stops iOS zooming the page in when a field is focused, which
+     it does not zoom back out of. */
+  .inp{font-size:16px;}
+}
+</style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TJQJMPGX"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="grain" aria-hidden="true"></div>
+<div class="frame">
+  <div class="rail">
+    <div class="date-strip"><span>DECEMBER 2026</span></div>
+
+    <div class="masthead">
+              <div class="crest"><img src="https://www.myshsgh.com/ABUGISS/school/assets/school_logo.jpg?v=1780252754" alt=""></div>
+            <div>
+        <div class="school-name">BENKUM SENIOR HIGH SCHOOL</div>
+                  <div class="school-motto">BEPOW SO HANN, NYAME NE HENE</div>
+              </div>
+    </div>
+
+    <div class="statement">
+      <div class="kicker">PARENT PORTAL</div>
+      <h1 class="headline">Your child’s <em>school</em>, in your pocket.</h1>
+      <p class="dek">Results, the PTA bill and school notices for every child you have here — one account, whether you have one child at the school or four.</p>
+
+      <div class="section-rule" aria-hidden="true"><span class="mark">§</span></div>
+
+      <div class="modules">
+                <div class="module"><span class="num">i.</span><span class="label">Termly results</span></div>
+        <div class="module"><span class="num">ii.</span><span class="label">PTA bill and receipts</span></div>
+        <div class="module"><span class="num">iii.</span><span class="label">Notices from the school</span></div>
+      </div>
+
+          </div>
+
+    <div class="colophon">
+      <span>Powered by</span>
+      <img src="https://www.saprosoft.net/image/saprosoftlogo.jpg" alt="Saprosoft">
+      <span>Saprosoft\ Solutions</span>
+    </div>
+  </div>
+
+  <div class="signin">
+    <div class="top-row">
+      <span class="back-link" style="cursor:default">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+        </svg>
+        Secure sign-in
+      </span>
+    </div>
+
+      <div class="mobile-brand">
+          <div class="crest"><img src="https://www.myshsgh.com/ABUGISS/school/assets/school_logo.jpg?v=1780252754" alt=""></div>
+        <div>
+      <div class="name">BENKUM SENIOR HIGH SCHOOL</div>
+      <div class="sub">PARENT PORTAL</div>
+    </div>
+  </div>
+
+    <div class="form-wrap">
+      <div class="form-eyebrow">Your account</div>
+      <h2 class="form-title">Sign <em>in</em>.</h2>
+      <div class="form-sub">Sign in with your username, phone number or email, and your password.</div>
+
+      
+      
+      <form method="POST" autocomplete="off">
+        <div class="field">
+          <div class="field-lbl"><span>Username, phone or email</span></div>
+          <div class="inp-wrap">
+            <span class="inp-ico">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+              </svg>
+            </span>
+            <input type="text" class="inp" id="username" name="username"
+                   placeholder="username, phone number or email"
+                   value=""
+                   autocomplete="username" autocapitalize="none" spellcheck="false" required autofocus>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="field-lbl"><span>Password</span><span class="field-hint">case sensitive</span></div>
+          <div class="inp-wrap">
+            <span class="inp-ico">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+              </svg>
+            </span>
+            <input type="password" class="inp" id="password" name="password"
+                   placeholder="Enter your password" autocomplete="current-password" required>
+            <button type="button" class="eye-btn" onclick="parTogglePwd('password','eyeIco')" tabindex="-1" aria-label="Show password">
+              <svg id="eyeIco" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <button type="submit" class="submit-btn">
+          <span class="submit-inner">
+            <span class="submit-label">Sign In</span>
+            <span class="arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+              </svg>
+            </span>
+          </span>
+        </button>
+      </form>
+
+      <a href="https://www.myshsgh.com/ABUGISS/parent/forgot-password.php" class="forgot-link">
+        Forgot your password? Reset it
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+
+      
+<style>
+        .form-wrap a.forgot-link{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:14px;padding:6px 0;border:0;background:none;color:#12345A;font-weight:600;font-size:14.5px;text-decoration:underline;text-underline-offset:3px}
+        .form-wrap a.forgot-link:hover{color:#0B2340}
+        .form-wrap a.forgot-link svg{width:14px;height:14px}
+        .ftime{margin-top:22px;border:1.5px solid #12345A;border-radius:14px;background:#F7F1DF;overflow:hidden}
+        .ftime-h{display:flex;align-items:center;gap:10px;padding:12px 16px;background:#12345A;color:#fff;font-weight:700;font-size:15px}
+        .ftime-h svg{width:20px;height:20px;flex:none}
+        .ftime ol{list-style:none;margin:0;padding:14px 16px 4px;counter-reset:ft}
+        .ftime li{counter-increment:ft;position:relative;padding:0 0 12px 38px;font-size:14.5px;line-height:1.5;color:#243447}
+        .ftime li::before{content:counter(ft);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;background:#12345A;color:#fff;font-weight:700;font-size:13px;display:grid;place-items:center}
+        .ftime li b{color:#0B2340}
+        .ftime-f{padding:11px 16px;border-top:1px dashed rgba(45,91,82,.35);font-size:13.5px;color:#41524e;background:rgba(255,255,255,.55)}
+      </style>
+      <div class="ftime" role="note">
+        <div class="ftime-h">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+          First time here? Do this
+        </div>
+        <ol>
+          <li><b>Check your SMS or email.</b> The school sends your username and a starter password.</li>
+          <li><b>Enter them above</b> and tap <b>Sign In</b>.</li>
+          <li><b>Choose your own password</b> when asked. Use it from then on.</li>
+        </ol>
+        <div class="ftime-f">Nothing arrived? Ask the school office to send your details again.</div>
+    </div>
+
+    <div class="signin-footer">
+      Trouble signing in? Contact the school office on 0502015551.
+    </div>
+    <div class="mobile-powered">
+      <span class="lbl">Powered by</span>
+      <span class="row">
+        <img src="https://www.saprosoft.net/image/saprosoftlogo.jpg" alt="">
+        <span class="nm">Saprosoft\ Solutions</span>
+      </span>
+    </div>
+  </div>
+</div>
+<script>
+function parTogglePwd(inputId, icoId) {
+  var i = document.getElementById(inputId), ico = document.getElementById(icoId);
+  if (!i || !ico) return;
+  if (i.type === 'password') {
+    i.type = 'text';
+    ico.innerHTML = '<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/>';
+  } else {
+    i.type = 'password';
+    ico.innerHTML = '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>';
+  }
+}
+</script>
+</body>
+</html>
